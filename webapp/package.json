@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "format": "prettier --write .",
+    "prettify": "prettier --loglevel warn --cache --write ."
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -22,6 +24,7 @@
     "@vitejs/devtools-vite": "^0.8.3",
     "@vitejs/plugin-react": "^6.3.0",
     "oxlint": "^1.94.0",
+    "prettier": "^3.10.2",
     "typescript": "~7.0.2",
     "vite": "^8.4.0"
   }
