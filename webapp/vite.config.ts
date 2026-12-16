@@ -3,9 +3,14 @@ import { defineConfig } from "vite";
 
 // https://vite.dev/config/
 export default defineConfig({
-  devtools: {
-    // Remove this `apply` property to enable devtools for build as well
-    apply: "serve",
-  },
+  // The optional devtools dock can cover controls on narrow screens.
+  devtools: false,
   plugins: [react()],
+  server: {
+    host: "localhost",
+    proxy: {
+      "/trpc": "http://127.0.0.1:3000",
+      "/api": "http://127.0.0.1:3000",
+    },
+  },
 });

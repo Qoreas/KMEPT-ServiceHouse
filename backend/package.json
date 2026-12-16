@@ -1,23 +1,33 @@
 {
-  "name": "backend",
+  "name": "@servicehouse/backend",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "types": "./dist/router.d.ts",
   "scripts": {
-    "dev": "ts-node-dev --rs src/index.ts",
-    "build": "rimraf ./dist && tsc --build ./tsconfig.json",
-    "start": "node ./dist/index.js",
-    "prettify": "prettier --loglevel warn --cache --write ."
-  },
-  "devDependencies": {
-    "@types/express": "^5.0.6",
-    "@types/node": "^26.6.11",
-    "prettier": "^3.10.2",
-    "rimraf": "^6.1.4",
-    "ts-node": "^10.9.2",
-    "ts-node-dev": "^2.0.0",
-    "typescript": "~5.9.3"
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "db:migrate": "tsx src/migrate.ts",
+    "db:seed": "tsx src/seed.ts",
+    "test": "tsx --test test/*.test.ts"
   },
   "dependencies": {
-    "express": "^5.3.0"
+    "@trpc/server": "^11.36.12",
+    "dotenv": "^17.2.3",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.2.1",
+    "helmet": "^8.1.0",
+    "nodemailer": "^7.0.10",
+    "pg": "^8.16.3",
+    "zod": "^4.1.13"
+  },
+  "devDependencies": {
+    "@trpc/client": "^11.36.13",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "@types/nodemailer": "^7.0.4",
+    "@types/pg": "^8.15.6",
+    "tsx": "^4.21.0",
+    "typescript": "~5.9.3"
   }
 }

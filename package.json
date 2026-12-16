@@ -1,0 +1,25 @@
+{
+  "name": "servicehouse",
+  "private": true,
+  "packageManager": "pnpm@10.32.1",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @servicehouse/backend --filter @servicehouse/webapp dev",
+    "build": "pnpm --filter @servicehouse/backend build && pnpm --filter @servicehouse/webapp build",
+    "test": "pnpm --filter @servicehouse/backend test",
+    "test:integration": "node scripts/test-db.cjs",
+    "test:e2e": "playwright test",
+    "db:migrate": "pnpm --filter @servicehouse/backend db:migrate",
+    "db:local": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/local-db.ps1",
+    "db:stop": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/local-db.ps1 -Stop",
+    "db:seed": "pnpm --filter @servicehouse/backend db:seed",
+    "demo:seed": "node scripts/demo-seed.cjs",
+    "start": "pnpm --filter @servicehouse/backend start",
+    "typecheck": "pnpm build"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0"
+  }
+}

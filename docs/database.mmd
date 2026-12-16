@@ -1,0 +1,72 @@
+erDiagram
+  roles ||--o{ users : "определяет роль"
+  roles ||--o{ role_permissions : "имеет разрешения"
+  permissions ||--o{ role_permissions : "назначается ролям"
+  clients |o--o| users : "профиль клиента"
+  employees |o--o| users : "профиль сотрудника"
+  clients ||--o{ orders : "оформляет"
+  employees |o--o{ orders : "выполняет"
+  services ||--o{ orders : "содержится"
+  employees ||--o{ employee_services : "специализация"
+  services ||--o{ employee_services : "назначена"
+  orders ||--o{ order_status_history : "история"
+  users ||--o{ order_status_history : "автор"
+  users ||--o{ sessions : "сеанс"
+  users ||--o{ password_tokens : "восстановление"
+  users ||--o{ email_change_tokens : "подтверждение e-mail"
+  roles {
+    int role_id PK
+    varchar code UK
+    varchar name
+  }
+  permissions {
+    int permission_id PK
+    varchar code UK
+  }
+  role_permissions {
+    int role_id PK,FK
+    int permission_id PK,FK
+  }
+  users {
+    int user_id PK
+    varchar login UK
+    text password_hash
+    int role_id FK
+    int client_id FK,UK "NULL; XOR employee_id"
+    int employee_id FK,UK "NULL; XOR client_id"
+    boolean is_active
+  }
+  clients {
+    int client_id PK
+    varchar full_name
+    varchar phone UK
+    varchar email
+    varchar address
+    boolean archived
+  }
+  employees {
+    int employee_id PK
+    varchar full_name
+    varchar position
+    varchar phone
+    boolean archived
+  }
+  services {
+    int service_id PK
+    varchar name UK
+    numeric price
+    int duration
+    boolean archived
+  }
+  orders {
+    int order_id PK
+    int client_id FK
+    int employee_id FK "NULL before assignment"
+    int service_id FK
+    text description
+    varchar address
+    date due_date
+    varchar status
+    numeric final_cost "NULL until agreed"
+    boolean archived
+  }
